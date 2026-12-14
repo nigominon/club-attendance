@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出欠管理 | 吹奏楽部</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include "header.html" %}
+
+<main class="container">
+
+    <header class="header">
+        <h1>出欠確認</h1>
+        <p>吹奏楽部 活動状況</p>
+    </header>
+
+    <section class="date-box">
+        <form method="GET" action="{{ url_for('admin') }}">
+            <label for="date">確認する日付</label>
+            <input
+                type="date"
+                id="date"
+                name="date"
+                value="{{ selected_date }}"
+                min="{{ start_date }}"
+                max="{{ end_date }}"
+                required
+            >
+            <button type="submit">再読み込み</button>
+        </form>
+    </section>
+
+    <section class="attendance-form">
+
+        <h2>{{ selected_date }} の出欠状況</h2>
+
+        <div class="summary summary-five">
+
+            <div class="summary-item">
+                <h3>{{ summary["参加"] }}</h3>
+                <p>参加</p>
+            </div>
+
+            <div class="summary-item">
+                <h3>{{ summary["欠席"] }}</h3>
+                <p>欠席</p>
+            </div>
+
+            <div class="summary-item">
+                <h3>{{ summary["遅刻"] }}</h3>
+                <p>遅刻</p>
+            </div>
+
+            <div class="summary-item">
+                <h3>{{ summary["早退"] }}</h3>
+                <p>早退</p>
+            </div>
+
+            <div class="summary-item unanswered-summary">
+                <h3>{{ summary["未回答"] }}</h3>
+                <p>未回答</p>
+            </div>
+
+        </div>
+
+        <h3 class="list-title">全部員の回答一覧</h3>
+
+        {% if attendances %}
+            <div class="attendance-list">
+
+                {% for item in attendances %}
+                    <div class="attendance-item">
+
+                        <div class="member-info">
+                            <strong>{{ item.name }}</strong>
+                            <span>{{ item.id }}</span>
+                        </div>
+
+                        <div class="status-info">
+
+                            {% if item.status %}
+                                <span class="status-label status-{{ item.status }}">
+                                    {{ item.status }}
+                                </span>
+
+                                {% if item.reason %}
+                                    <p>{{ item.reason }}</p>
+                                {% endif %}
+
+                            {% else %}
+                                <span class="status-label status-unanswered">
+                                    未回答
+                                </span>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <p class="empty-message">部員が登録されていません。</p>
+        {% endif %}
+
+    </section>
+
+    <footer>
+        <p>八代高専吹奏楽部 出欠確認システム</p>
+    </footer>
+
+</main>
+
+</body>
+</html>

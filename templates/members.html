@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>部員管理 | 吹奏楽部</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include "header.html" %}
+
+<main class="container">
+
+    <header class="header">
+        <h1>部員管理</h1>
+        <p>吹奏楽部の部員情報を管理します。</p>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="attendance-form">
+        <h2>新しい部員を追加</h2>
+
+        <form action="{{ url_for('add_member_page') }}" method="POST">
+
+            <div class="form-group">
+                <label for="member_id">部員ID</label>
+                <input type="text" id="member_id" name="member_id"
+                       placeholder="例：BR004" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name">名前</label>
+                <input type="text" id="name" name="name"
+                       placeholder="部員の名前" required>
+            </div>
+
+            <button type="submit">部員を登録する</button>
+        </form>
+    </section>
+
+    <section class="attendance-form member-management-list">
+
+        <h2>部員一覧（{{ members|length }}人）</h2>
+
+        {% if members %}
+
+            {% for member in members %}
+
+                <div class="member-management-item">
+
+                    <div class="member-display">
+                        <strong>{{ member.name }}</strong>
+                        <span>ID：{{ member.id }}</span>
+
+                        <span>
+                            権限：
+                                {% if member.is_admin == 1 %}
+                                    管理者
+                                {% else %}
+                                    一般部員
+                                {% endif %}
+                        </span>
+
+                        <form action="{{ url_for('members_admin') }}" method="POST">
+
+                            <input type="hidden"
+                                name="member_id"
+                                value="{{ member.id }}">
+
+                            <select name="is_admin">
+                                <option value="0"
+                                    {% if member.is_admin == 0 %}selected{% endif %}>
+                                        一般部員
+                                </option>
+
+                                <option value="1"
+                                    {% if member.is_admin == 1 %}selected{% endif %}>
+                                        管理者
+                                </option>
+                            </select>
+
+                            <button type="submit">権限を変更</button>
+
+                        </form>
+                    </div>
+
+                    <div class="member-actions">
+
+                        <button
+                            type="button"
+                            class="edit-button"
+                            onclick="openEditForm('{{ member.id }}', '{{ member.name }}')">
+                            編集
+                        </button>
+
+                        <form action="{{ url_for('delete_member_page') }}"
+                              method="POST"
+                              onsubmit="return confirm('この部員を削除しますか？');">
+
+                            <input type="hidden" name="member_id"
+                                   value="{{ member.id }}">
+
+                            <button type="submit" class="delete-button">
+                                削除
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+            <p class="empty-message">まだ部員が登録されていません。</p>
+        {% endif %}
+
+    </section>
+
+    <footer>
+        <p>八代高専吹奏楽部 出欠確認システム</p>
+    </footer>
+
+</main>
+
+<!-- 名前編集画面 -->
+<div id="edit-modal" class="edit-modal hidden">
+    <div class="edit-modal-content">
+
+        <h2>部員情報の編集</h2>
+
+        <form action="{{ url_for('edit_member_page') }}" method="POST">
+
+            <input type="hidden" id="edit-member-id" name="member_id">
+
+            <div class="form-group">
+                <label>部員ID</label>
+                <input type="text" id="edit-member-id-display" disabled>
+            </div>
+
+            <div class="form-group">
+                <label for="edit-member-name">名前</label>
+                <input type="text" id="edit-member-name"
+                       name="name" required>
+            </div>
+
+            <button type="submit">変更を保存</button>
+
+            <button type="button" class="cancel-button"
+                    onclick="closeEditForm()">
+                キャンセル
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+function openEditForm(id, name) {
+    document.getElementById("edit-member-id").value = id;
+    document.getElementById("edit-member-id-display").value = id;
+    document.getElementById("edit-member-name").value = name;
+
+    document.getElementById("edit-modal").classList.remove("hidden");
+}
+
+function closeEditForm() {
+    document.getElementById("edit-modal").classList.add("hidden");
+}
+</script>
+
+</body>
+</html>

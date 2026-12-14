@@ -1,0 +1,733 @@
+
+/* 全体 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Noto Sans JP", sans-serif;
+    background: #f5f7fa;
+    color: #263445;
+    line-height: 1.6;
+}
+
+/* メイン */
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+}
+
+/* ヘッダー */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* 日付 */
+.date-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.date-box p {
+    color: #718096;
+    font-size: 13px;
+}
+
+.date-box h2 {
+    font-size: 23px;
+    margin-top: 5px;
+}
+
+/* メッセージ */
+.message {
+    background: #e8f3ff;
+    color: #2463a6;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 出欠フォーム */
+.attendance-form {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.attendance-form h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+/* 入力欄 */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group > label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d6dee8;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 14px;
+    color: #263445;
+}
+
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #3978c5;
+    box-shadow: 0 0 0 3px rgba(57, 120, 197, 0.1);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* 出欠選択 */
+.status-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.status-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px;
+    border: 1px solid #d6dee8;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.status-options label:has(input:checked) {
+    border-color: #3978c5;
+    background: #edf5ff;
+    color: #2463a6;
+}
+
+.status-options input {
+    accent-color: #3978c5;
+}
+
+/* 送信ボタン */
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #315f99;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #244b7c;
+}
+
+/* フッター */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #9aa6b5;
+    font-size: 12px;
+}
+
+/* スマートフォン */
+@media (max-width: 480px) {
+    .container {
+        margin: 25px auto;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .attendance-form {
+        padding: 22px 18px;
+    }
+}
+
+/* 管理者画面 */
+
+/* 日付選択 */
+.date-box form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+}
+
+.date-box input {
+    padding: 10px;
+    border: 1px solid #d6dee8;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.date-box button {
+    width: auto;
+    padding: 10px 20px;
+}
+
+/* 人数集計 */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.summary-item {
+    background: #f5f7fa;
+    padding: 18px 8px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.summary-item h3 {
+    font-size: 28px;
+    color: #315f99;
+}
+
+.summary-item p {
+    color: #718096;
+    font-size: 13px;
+}
+
+/* 回答一覧 */
+.list-title {
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.attendance-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e8edf2;
+}
+
+.member-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.member-info span {
+    font-size: 12px;
+    color: #718096;
+}
+
+.status-info {
+    text-align: right;
+    font-size: 14px;
+}
+
+.status-info p {
+    margin-top: 5px;
+    color: #718096;
+    font-size: 12px;
+}
+
+.status-label {
+    font-weight: 600;
+    color: #315f99;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 30px 0;
+    color: #9aa6b5;
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #315f99;
+    text-decoration: none;
+}
+
+
+/* カレンダー */
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.calendar-header h2 {
+    font-size: 20px;
+}
+
+.calendar-header a {
+    text-decoration: none;
+    color: #315f99;
+    font-size: 30px;
+    padding: 0 10px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar-weekday {
+    text-align: center;
+    padding: 8px 0;
+    color: #718096;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.calendar-day {
+    min-height: 75px;
+    padding: 8px 4px;
+    border: 1px solid #e8edf2;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #263445;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.calendar-day:hover {
+    background: #edf5ff;
+}
+
+.calendar-day.empty {
+    border: none;
+}
+
+.day-number {
+    font-size: 14px;
+}
+
+.participant-count {
+    color: #27864a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calendar-note {
+    margin-top: 20px;
+    color: #718096;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .calendar-day {
+        min-height: 60px;
+        padding: 6px 2px;
+    }
+
+    .participant-count {
+        font-size: 10px;
+    }
+}
+
+
+/* 回答状況 */
+
+.attendance-status {
+    background: #f0f5fb;
+    border: 1px solid #dce6f1;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.attendance-status.hidden {
+    display: none;
+}
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 12px;
+}
+
+#answer-badge {
+    background: #dcebdd;
+    color: #27864a;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#current-status {
+    font-size: 17px;
+    font-weight: 700;
+    color: #315f99;
+}
+
+#current-reason {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #718096;
+    overflow-wrap: anywhere;
+}
+
+
+/* 5種類の人数集計 */
+.summary-five {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.unanswered-summary h3 {
+    color: #d97706;
+}
+
+/* 出欠区分ごとの表示 */
+.status-参加 {
+    color: #27864a;
+}
+
+.status-欠席 {
+    color: #d64545;
+}
+
+.status-遅刻,
+.status-早退 {
+    color: #d97706;
+}
+
+.status-unanswered {
+    color: #8a94a3;
+}
+
+@media (max-width: 480px) {
+    .summary-five {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* 部員管理 */
+
+.member-management-list {
+    margin-top: 25px;
+}
+
+.member-management-list h2 {
+    margin-bottom: 20px;
+}
+
+.member-management-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #e8edf2;
+}
+
+.member-management-item:last-child {
+    border-bottom: none;
+}
+
+.member-management-item .form-group {
+    margin-bottom: 15px;
+}
+
+.member-management-item input:disabled {
+    background: #f5f7fa;
+    color: #718096;
+}
+
+.delete-button {
+    margin-top: 10px;
+    background: #c94b4b;
+}
+
+.delete-button:hover {
+    background: #a93636;
+}
+
+
+/* 部員一覧の横並びレイアウト */
+
+.member-management-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e8edf2;
+}
+
+.member-display {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.member-display strong {
+    font-size: 15px;
+}
+
+.member-display span {
+    font-size: 12px;
+    color: #718096;
+}
+
+.member-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.member-actions button {
+    width: auto;
+    padding: 8px 14px;
+    font-size: 12px;
+}
+
+.edit-button {
+    background: #315f99;
+}
+
+.edit-button:hover {
+    background: #244b7c;
+}
+
+.member-actions .delete-button {
+    margin: 0;
+    background: #c94b4b;
+}
+
+.member-actions .delete-button:hover {
+    background: #a93636;
+}
+
+/* 名前編集モーダル */
+
+.edit-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.edit-modal.hidden {
+    display: none;
+}
+
+.edit-modal-content {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.edit-modal-content h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.edit-modal-content .cancel-button {
+    margin-top: 10px;
+    background: #8994a3;
+}
+
+.edit-modal-content .cancel-button:hover {
+    background: #687586;
+}
+
+@media (max-width: 480px) {
+    .member-management-item {
+        gap: 8px;
+    }
+
+    .member-actions {
+        gap: 5px;
+    }
+
+    .member-actions button {
+        padding: 8px 10px;
+    }
+}
+
+
+/* 管理者ダッシュボード */
+
+.dashboard-container {
+    max-width: 850px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.dashboard-card {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 28px;
+    color: #263445;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(38, 52, 69, 0.08);
+}
+
+.dashboard-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.dashboard-card p {
+    color: #718096;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .dashboard-card {
+        padding: 22px;
+    }
+}
+
+
+/* 共通ヘッダー */
+
+.site-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+.site-header-inner {
+    max-width: 1100px;
+    width: 90%;
+    min-height: 70px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.site-logo {
+    color: #263445;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-logo span {
+    color: #718096;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.site-nav a {
+    color: #718096;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.site-nav a:hover {
+    background: #f0f4f8;
+    color: #315f99;
+}
+
+.site-nav a.active {
+    background: #edf5ff;
+    color: #315f99;
+    font-weight: 700;
+}
+
+@media (max-width: 650px) {
+    .site-header-inner {
+        width: 100%;
+        padding: 15px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .site-nav {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+}

@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理メニュー | 吹奏楽部</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include "header.html" %}
+
+<main class="container dashboard-container">
+
+    <header class="header">
+        <h1>吹奏楽部 管理メニュー</h1>
+        <p>管理者向けメニュー</p>
+    </header>
+
+    <section class="dashboard-grid">
+
+        <a href="{{ url_for('calendar_page') }}" class="dashboard-card">
+            <div class="dashboard-icon">📅</div>
+            <h2>出欠カレンダー</h2>
+            <p>日ごとの参加人数を確認</p>
+        </a>
+
+        <a href="{{ url_for('admin') }}" class="dashboard-card">
+            <div class="dashboard-icon">📋</div>
+            <h2>出欠管理</h2>
+            <p>回答状況・未回答者を確認</p>
+        </a>
+
+        <a href="{{ url_for('members_page') }}" class="dashboard-card">
+            <div class="dashboard-icon">👥</div>
+            <h2>部員管理</h2>
+            <p>部員の追加・編集・削除</p>
+        </a>
+
+        <a href="{{ url_for('index') }}" class="dashboard-card">
+            <div class="dashboard-icon">✏️</div>
+            <h2>出欠入力画面</h2>
+            <p>部員向け画面を確認</p>
+        </a>
+
+    </section>
+
+    <footer>
+        <p>吹奏楽部 出欠確認システム</p>
+    </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン | 吹奏楽部 出欠確認</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="container">
+    <h1>吹奏楽部 出欠確認</h1>
+    <h2>ログイン</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="flash-message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('login') }}" method="POST">
+
+        <div class="form-group">
+            <label for="member_id">ログインID</label>
+            <input
+                type="text"
+                id="member_id"
+                name="member_id"
+                placeholder="例：BR001"
+                required
+                autocomplete="username"
+            >
+        </div>
+
+        <button type="submit">ログイン</button>
+
+    </form>
+    <footer>
+        <p>八代高専吹奏楽部 出欠確認システム</p>
+    </footer>
+</main>
+
+</body>
+</html>

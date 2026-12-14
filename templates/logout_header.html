@@ -1,0 +1,33 @@
+
+<header class="site-header">
+    <div class="site-header-inner">
+
+        <a href="{{ url_for('index') }}" class="site-logo">
+            吹奏楽部 <span>出欠確認</span>
+        </a>
+
+        <nav class="site-nav">
+
+            <a href="{{ url_for('index') }}"
+            class="{% if request.endpoint == 'index' %}active{% endif %}">
+            出欠入力
+            </a>
+
+            <a href="{{ url_for('calendar_page') }}"
+               class="{% if request.endpoint == 'calendar_page' %}active{% endif %}">
+                カレンダー
+            </a>
+
+            <a href="{{ url_for('admin') }}"
+               class="{% if request.endpoint == 'admin' %}active{% endif %}">
+                出欠確認
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                ログアウト
+            </a>
+
+        </nav>
+
+    </div>
+</header>

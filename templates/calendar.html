@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出欠カレンダー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% include "header.html" %}
+
+<main class="container">
+
+    <header class="header">
+        <h1>出欠カレンダー</h1>
+        <p>日付ごとの参加人数を確認できます。</p>
+    </header>
+
+    <section class="attendance-form">
+
+        <div class="calendar-header">
+
+            {% if not (year == fiscal_year and month == 4) %}
+                <a href="{{ url_for('calendar_page', year=year if month > 4 else year-1, month=month-1 if month > 4 else 12) }}">‹</a>
+            {% else %}
+                <span></span>
+            {% endif %}
+
+            <h2>{{ fiscal_year }}年度<br>{{ year }}年 {{ month }}月</h2>
+
+            {% if not (year == fiscal_year + 1 and month == 4) %}
+                <a href="{{ url_for('calendar_page', year=year if month < 12 else year+1, month=month+1 if month < 12 else 1) }}">›</a>
+            {% else %}
+                <span></span>
+            {% endif %}
+
+        </div>
+
+        <div class="calendar-grid">
+
+            {% for day in ["日", "月", "火", "水", "木", "金", "土"] %}
+                <div class="calendar-weekday">{{ day }}</div>
+            {% endfor %}
+
+            {% for week in weeks %}
+                {% for day in week %}
+
+                    {% if day == 0 %}
+                        <div class="calendar-day empty"></div>
+                    {% else %}
+
+                        {% set date_key = "%04d-%02d-%02d"|format(year, month, day) %}
+                        {% set data = monthly_summary.get(date_key) %}
+
+                        <a class="calendar-day"
+                           href="{{ url_for('admin', date=date_key) }}">
+
+                            <span class="day-number">{{ day }}</span>
+
+                            {% if data %}
+                                <span class="participant-count">
+                                    {{ data.participants }}人
+                                </span>
+                            {% endif %}
+
+                        </a>
+
+                    {% endif %}
+
+                {% endfor %}
+            {% endfor %}
+
+        </div>
+
+        <p class="calendar-note">
+            日付をクリックすると出欠詳細を確認できます。
+        </p>
+
+    </section>
+
+    <footer>
+        <p>八代高専吹奏楽部 出欠確認システム</p>
+    </footer>
+
+</main>
+
+</body>
+</html>
