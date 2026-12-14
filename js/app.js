@@ -61,10 +61,7 @@ if (member) {
 
     } catch (e) {
         console.error(e);
-
-        document.getElementById("attendance-table").innerHTML =
-            '<tr><td colspan="4">データを読み込めません。Firestoreルールを確認してください。</td></tr>';
-
+    
         document.getElementById("calendar").innerHTML =
             '<p>カレンダーを読み込めません。</p>';
     }
@@ -74,10 +71,6 @@ if (member) {
         selectedDate = "";
         render();
     });
-
-    // 出欠一覧の絞り込み
-    document.getElementById("status-filter")
-        .addEventListener("change", render);
 
     // カレンダーの日付をクリック
     document.getElementById("calendar")
@@ -116,61 +109,9 @@ if (member) {
             (r.date || "").startsWith(month)
         );
 
-        const absent = filteredMonth.filter(
-            r => r.status === "欠席"
-        ).length;
-
-        const late = filteredMonth.filter(
-            r => r.status === "遅刻"
-        ).length;
-
-        document.getElementById("month-summary").innerHTML = `
-            <div class="summary-card">
-                <span>欠席</span>
-                <strong>${absent}</strong>
-                <small>件</small>
-            </div>
-
-            <div class="summary-card">
-                <span>遅刻</span>
-                <strong>${late}</strong>
-                <small>件</small>
-            </div>
-
-            <div class="summary-card">
-                <span>登録件数</span>
-                <strong>${filteredMonth.length}</strong>
-                <small>件</small>
-            </div>
-        `;
-
         renderCalendar(month, filteredMonth);
-
-        const status =
-            document.getElementById("status-filter").value;
-
-        const rows = records.filter(r =>
-            !status || r.status === status
-        );
-
-        document.getElementById("attendance-table").innerHTML =
-            rows.length
-                ? rows.map(r => `
-                    <tr>
-                        <td>${escapeHtml(r.date || "")}</td>
-                        <td>${escapeHtml(members[r.member_id] || r.member_id || "")}</td>
-                        <td>
-                            <span class="tag ${
-                                r.status === "欠席" ? "red" : "orange"
-                            }">
-                                ${escapeHtml(r.status || "")}
-                            </span>
-                        </td>
-                        <td>${escapeHtml(r.reason || "—")}</td>
-                    </tr>
-                `).join("")
-                : '<tr><td colspan="4">登録はありません。</td></tr>';
     }
+
 
     // カレンダー表示
     function renderCalendar(month, items) {
