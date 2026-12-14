@@ -6,6 +6,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <script>
+      const role = sessionStorage.getItem("memberRole");
+
+      if (role !== "admin") {
+        alert("管理者用ページです。");
+        window.location.replace("index.html");
+    }
+</script>
+
     <title>部員管理 | 吹奏楽部 出欠確認</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -13,26 +22,9 @@
 
 <body>
 
-    <header class="topbar">
-
-        <a class="brand" href="index.html">
-            吹奏楽部 出欠確認
-        </a>
-
-        <nav>
-            <a href="index.html">出欠一覧</a>
-
-            <button
-                id="logout-button"
-                class="text-button"
-                type="button"
-            >
-                ログアウト
-            </button>
-        </nav>
-
-    </header>
-
+  <div id="header-area"></div>
+  <script type="module" src="js/header.js"></script>
+  
     <main class="container">
 
         <!-- ページタイトル -->

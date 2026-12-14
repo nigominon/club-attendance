@@ -439,3 +439,67 @@ th {
     font-size: 16px;
     margin: 20px 0 8px;
 }
+
+
+/* 共通ヘッダー */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+#room-key-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    background: #f6f7fa;
+    border: 1px solid #e7e9ed;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+#room-key-status {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#room-key-toggle {
+    padding: 5px 10px;
+    border: 1px solid #d8dce3;
+    border-radius: 6px;
+    background: #fff;
+    color: #315fd3;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#room-key-toggle:hover {
+    background: #f0f4ff;
+}
+
+#room-key-toggle:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 650px) {
+    .header-right {
+        width: 100%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #room-key-area {
+        width: fit-content;
+    }
+
+    .topbar nav {
+        width: 100%;
+    }
+}

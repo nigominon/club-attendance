@@ -17,6 +17,16 @@ import {
 const member = requireMember();
 
 if (member) {
+    await new Promise(resolve => {
+        if (document.getElementById("logout-button")) {
+            resolve();
+        } else {
+            window.addEventListener("header-loaded", resolve, {
+                once: true
+            });
+        }
+    });
+
     await ensureAnonymousAuth();
     setupLogout();
 
