@@ -1,9 +1,19 @@
 
 <header class="topbar">
 
+    <div class="brand-area">
     <a class="brand" href="index.html">
         吹奏楽部 出欠確認
     </a>
+
+    <button
+        id="logout-button"
+        class="text-button"
+        type="button"
+    >
+        ログアウト
+    </button>
+    </div>
 
     <div class="header-right">
 
@@ -16,17 +26,9 @@
         </div>
 
         <nav>
-            <a href="index.html">出欠カレンダー</a>
-            <a href="attendance.html">出欠登録</a>
-            <a href="admin.html" id="admin-link">管理画面</a>
-
-            <button
-                id="logout-button"
-                class="text-button"
-                type="button"
-            >
-                ログアウト
-            </button>
+        <a href="index.html" data-page="index.html">出欠カレンダー</a>
+        <a href="attendance.html" data-page="attendance.html">出欠登録</a>
+        <a href="admin.html" id="admin-link" data-page="admin.html">管理画面</a>
         </nav>
 
     </div>

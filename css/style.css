@@ -503,3 +503,56 @@ th {
         width: 100%;
     }
 }
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    white-space: nowrap;
+}
+
+.brand-area .text-button {
+    font-size: 12px;
+    color: #777;
+}
+
+@media (max-width: 650px) {
+    .brand-area {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* 現在開いているページのタブ */
+.topbar nav a.active {
+    color: #315fd3;
+    background: #eef2ff;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.topbar nav a {
+    transition: background 0.2s, color 0.2s;
+}
+
+.topbar nav a:hover {
+    color: #315fd3;
+    background: #f3f5f9;
+}
+
+/* ログアウトボタン */
+.brand-area .text-button {
+    color: #dc3545;
+    border: 1px solid #dc3545;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.brand-area .text-button:hover {
+    color: #fff;
+    background: #dc3545;
+}

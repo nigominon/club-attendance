@@ -33,7 +33,21 @@ if (member) {
     const date = dateInput.value;
     const status = document.getElementById("status").value;
     const reason = document.getElementById("reason").value.trim();
-    if (!date || !status) return;
+
+    // 今日の日付を取得
+    const today = new Date().toLocaleDateString("sv-SE");
+
+    // 今日以外の日付は登録させない
+    if (date !== today) {
+      message.textContent = "出欠登録は今日の日付のみ可能です。";
+      dateInput.value = today;
+      return;
+    }
+
+    if (!date || !status) {
+      message.textContent = "出欠状態を選択してください。";
+      return;
+    }
     const id = `${member.id}_${date}`;
     try {
       await setDoc(doc(db, "attendances", id), {

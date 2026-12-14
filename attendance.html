@@ -16,7 +16,12 @@
       <p id="member-name" class="muted"></p>
       <form id="attendance-form" class="form-stack">
         <label for="attendance-date">日付</label>
-        <input type="date" id="attendance-date" required>
+        <input
+          type="date"
+          id="attendance-date"
+          required
+          readonly
+        >
         <label for="status">出欠状態</label>
         <select id="status" required>
           <option value="">選択してください</option>
@@ -38,6 +43,16 @@
       </div>
     </section>
   </main>
+  <script>
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+
+    const dateInput = document.getElementById("attendance-date");
+
+    dateInput.value = `${yyyy}-${mm}-${dd}`;
+  </script>
   <script type="module" src="js/attendance.js"></script>
 </body>
 </html>

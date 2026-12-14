@@ -20,6 +20,16 @@ if (headerArea) {
 
     headerArea.innerHTML = await response.text();
 
+    // 現在のページのタブを強調表示
+const currentPage = location.pathname.split("/").pop() || "index.html";
+
+document.querySelectorAll(".topbar nav a[data-page]").forEach(link => {
+    if (link.dataset.page === currentPage) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+    }
+});
+
     // Firebase匿名認証
     await ensureAnonymousAuth();
 
@@ -51,7 +61,7 @@ if (headerArea) {
         currentIsOpen = snapshot.data().isOpen === true;
 
         statusElement.textContent =
-            currentIsOpen ? "🔓 開錠中" : "🔒 施錠中";
+            currentIsOpen ? "🔓 部室あいてます" : "🔒 部室閉まってます";
 
         toggleButton.textContent =
             currentIsOpen ? "施錠する" : "開錠する";
