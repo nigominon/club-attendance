@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ログイン | 吹奏楽部 出欠確認</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <p class="eyebrow">CLUB ATTENDANCE</p>
+    <h1>吹奏楽部 出欠確認</h1>
+    <p class="muted">部員IDを入力してください。</p>
+    <form id="login-form">
+      <label for="member-id">部員ID</label>
+      <input id="member-id" autocomplete="username" required placeholder="例：BR001">
+      <button class="button full" type="submit">ログイン</button>
+    </form>
+    <p id="error-message" class="error" role="alert"></p>
+    <p class="small muted">※ 現在はテスト用の部員IDログインです。</p>
+  </main>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

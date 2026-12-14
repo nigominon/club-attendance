@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>部員管理 | 吹奏楽部 出欠確認</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <a class="brand" href="index.html">
+            吹奏楽部 出欠確認
+        </a>
+
+        <nav>
+            <a href="index.html">出欠一覧</a>
+
+            <button
+                id="logout-button"
+                class="text-button"
+                type="button"
+            >
+                ログアウト
+            </button>
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <!-- ページタイトル -->
+        <section class="welcome">
+
+            <div>
+                <p class="eyebrow">ADMINISTRATION</p>
+
+                <h1>部員管理</h1>
+
+                <p class="muted">
+                    部員の追加・編集・削除
+                </p>
+            </div>
+
+        </section>
+
+        <!-- 部員追加 -->
+        <section class="panel">
+
+            <h2>部員を追加</h2>
+
+            <form
+                id="add-member-form"
+                class="inline-form"
+            >
+
+                <input
+                    id="new-member-id"
+                    placeholder="部員ID（例：BR004）"
+                    required
+                >
+
+                <input
+                    id="new-member-name"
+                    placeholder="名前"
+                    required
+                >
+
+                <select id="new-member-role">
+                    <option value="member">一般部員</option>
+                    <option value="admin">管理者</option>
+                </select>
+
+                <button
+                    class="button"
+                    type="submit"
+                >
+                    追加
+                </button>
+
+            </form>
+
+            <p
+                id="admin-message"
+                role="status"
+            ></p>
+
+        </section>
+
+        <!-- 部員一覧 -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>部員一覧</h2>
+
+                    <p class="muted">
+                        名前や権限の変更、有効・無効の切り替えができます。
+                    </p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>部員ID</th>
+                            <th>名前</th>
+                            <th>権限</th>
+                            <th>状態</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="members-table">
+                        <tr>
+                            <td colspan="5">
+                                読み込み中...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- 年度バックアップ -->
+        <section class="panel">
+
+            <h2>年度データのバックアップ</h2>
+
+            <p class="muted">
+                選択した年度の出欠データをJSONファイルとして保存します。
+                年度更新前に実行してください。
+            </p>
+
+            <div class="inline-form">
+
+                <select id="backup-year"></select>
+
+                <button
+                    id="backup-button"
+                    class="button secondary"
+                    type="button"
+                >
+                    バックアップをダウンロード
+                </button>
+
+            </div>
+
+            <p class="small muted">
+                古い年度の自動削除は行いません。
+                バックアップを確認してから、必要に応じて管理者が削除してください。
+            </p>
+
+        </section>
+
+    </main>
+
+    <script
+        type="module"
+        src="js/admin.js"
+    ></script>
+
+</body>
+
+</html>

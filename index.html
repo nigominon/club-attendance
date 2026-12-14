@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>吹奏楽部 出欠確認</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <a class="brand" href="index.html">
+            吹奏楽部 出欠確認
+        </a>
+
+        <nav>
+            <a href="index.html">出欠一覧</a>
+
+            <a href="attendance.html">出欠登録</a>
+            <a href="admin.html" id="admin-link" hidden>管理画面</a>
+
+            <button
+                id="logout-button"
+                class="text-button"
+                type="button"
+            >
+                ログアウト
+            </button>
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <!-- ユーザー情報 -->
+        <section class="welcome">
+
+            <div>
+                <p class="eyebrow">ATTENDANCE</p>
+
+                <h1>出欠確認</h1>
+
+                <p id="welcome-name" class="muted">
+                    読み込み中...
+                </p>
+            </div>
+
+            <a class="button" href="attendance.html">
+                出欠を登録する
+            </a>
+
+        </section>
+
+        <!-- 月ごとの出欠状況 -->
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>月ごとの出欠状況</h2>
+
+                    <p class="muted">
+                        日付を選択すると詳しい出欠状況を確認できます。
+                    </p>
+                </div>
+
+                <input
+                    type="month"
+                    id="month-picker"
+                >
+
+            </div>
+
+            <!-- 月別集計 -->
+            <div
+                id="month-summary"
+                class="summary-grid"
+            ></div>
+
+            <!-- カレンダー -->
+            <div
+                id="calendar"
+                class="calendar"
+            ></div>
+
+            <!-- 選択した日の詳細 -->
+            <div
+                id="day-details"
+                class="panel"
+                hidden
+            >
+
+                <h2 id="selected-date-title">
+                    日付の詳細
+                </h2>
+
+                <div id="day-details-content"></div>
+
+            </div>
+
+        </section>
+
+        <!-- 出欠一覧 -->
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>出欠一覧</h2>
+
+                    <p class="muted">
+                        部員全員の登録内容
+                    </p>
+                </div>
+
+                <select id="status-filter">
+                    <option value="">すべて</option>
+                    <option value="欠席">欠席</option>
+                    <option value="遅刻">遅刻</option>
+                    <option value="早退">早退</option>
+                    <option value="参加">参加</option>
+                </select>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>日付</th>
+                            <th>部員</th>
+                            <th>状態</th>
+                            <th>理由</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendance-table">
+                        <tr>
+                            <td colspan="4">
+                                読み込み中...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script
+        type="module"
+        src="js/app.js"
+    ></script>
+
+</body>
+
+</html>
