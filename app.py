@@ -121,15 +121,10 @@ def index():
 )
 
 @app.route("/attendance-status")
+@login_required
 def attendance_status():
     member_id = session["member_id"]
     today = date.today().isoformat()
-
-    members = database.get_members()
-    member_ids = [member["id"] for member in members]
-
-    if member_id not in member_ids:
-        return jsonify({"error": "部員IDが見つかりません。"}), 404
 
     attendance = database.get_member_attendance(member_id, today)
 
@@ -142,42 +137,26 @@ def attendance_status():
         "reason": attendance["reason"] or ""
     })
 
-
 @app.route("/attendance", methods=["POST"])
+@login_required
 def attendance():
-    member_id = request.form.get("member_id", "").strip()
+    # ログイン中の部員IDを使用する
+    member_id = session["member_id"]
+
     status = request.form.get("status", "")
     reason = request.form.get("reason", "").strip()
 
     today = date.today().isoformat()
 
-    members = database.get_members()
-    member_ids = [member["id"] for member in members]
-
-    if member_id not in member_ids:
-        flash("部員IDが見つかりません。")
-        return redirect(url_for("index"))
-
     allowed_statuses = ["参加", "欠席", "遅刻", "早退"]
-
     if status not in allowed_statuses:
         flash("正しい出欠区分を選択してください。")
         return redirect(url_for("index"))
 
-    if status == "参加":
-        reason = ""
-
     success = database.save_attendance(member_id, today, status, reason)
 
     if success:
-        if status == "参加":
-            flash("「参加」で提出しました！")
-        elif status == "欠席":
-            flash(f"「欠席」で提出しました。理由：{reason or '未入力'}")
-        elif status == "遅刻":
-            flash(f"「遅刻」で提出しました。理由：{reason or '未入力'}")
-        elif status == "早退":
-            flash(f"「早退」で提出しました。理由：{reason or '未入力'}")
+        flash(f"「{status}」で提出しました。")
     else:
         flash("登録に失敗しました。")
 
