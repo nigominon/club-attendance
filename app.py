@@ -3,6 +3,7 @@ from datetime import date, datetime
 import calendar
 import database
 from functools import wraps
+import os
 
 # ログイン必須の処理
 def login_required(func):
@@ -46,7 +47,7 @@ def admin_required(func):
     return wrapper
 
 app = Flask(__name__)
-app.secret_key = "club-attendance-secret-key"
+app.secret_key = os.environ.get("SECRET_KEY", "local-development-key")
 
 
 # ログイン処理
