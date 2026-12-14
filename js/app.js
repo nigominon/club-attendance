@@ -221,7 +221,6 @@ if (member) {
             "参加",
             "欠席",
             "遅刻",
-            "早退"
         ];
 
         let html = '<div class="summary-grid">';
