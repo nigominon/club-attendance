@@ -15,17 +15,46 @@ if (member) {
   const message = document.getElementById("message");
 
   async function loadMine() {
-    const snap = await getDocs(query(collection(db, "attendances"), where("member_id", "==", member.id)));
-    const rows = snap.docs.map(d => ({id:d.id, ...d.data()})).sort((a,b) => (b.date||"").localeCompare(a.date||""));
-    document.getElementById("my-attendance-list").innerHTML = rows.length ? rows.map(r => `
-      <tr><td>${escapeHtml(r.date)}</td><td>${escapeHtml(r.status)}</td><td>${escapeHtml(r.reason || "—")}</td>
-      <td><button class="small-button danger" data-delete="${escapeHtml(r.id)}">削除</button></td></tr>`).join("")
-      : '<tr><td colspan="4">登録はありません。</td></tr>';
-    document.querySelectorAll("[data-delete]").forEach(button => button.addEventListener("click", async () => {
-      if (!confirm("この出欠データを削除しますか？")) return;
-      await deleteDoc(doc(db, "attendances", button.dataset.delete));
-      await loadMine();
+    const today = new Date().toLocaleDateString("sv-SE");
+
+    const snap = await getDocs(
+        query(
+            collection(db, "attendances"),
+            where("member_id", "==", member.id),
+            where("date", "==", today)
+        )
+    );
+
+    const rows = snap.docs.map(d => ({
+        id: d.id,
+        ...d.data()
     }));
+
+    document.getElementById("my-attendance-list").innerHTML =
+        rows.length
+            ? rows.map(r => `
+                <tr>
+                    <td>${escapeHtml(r.date)}</td>
+                    <td>${escapeHtml(r.status)}</td>
+                    <td>${escapeHtml(r.reason || "—")}</td>
+                    <td>
+                        <button class="small-button danger"
+                            data-delete="${escapeHtml(r.id)}">
+                            削除
+                        </button>
+                    </td>
+                </tr>
+            `).join("")
+            : '<tr><td colspan="4">今日の登録はありません。</td></tr>';
+
+    document.querySelectorAll("[data-delete]").forEach(button => {
+        button.addEventListener("click", async () => {
+            if (!confirm("今日の出欠データを削除しますか？")) return;
+
+            await deleteDoc(doc(db, "attendances", button.dataset.delete));
+            await loadMine();
+        });
+    });
   }
 
   form.addEventListener("submit", async event => {
