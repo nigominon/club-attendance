@@ -1,18 +1,56 @@
+
 <!DOCTYPE html>
 <html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ログイン | 吹奏楽部 出欠確認</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
 
 <body class="login-page">
-  <main class="login-card">
-    <h1>吹奏楽部 出欠確認</h1>
-    <p class="muted">部員IDを入力してください。</p>
-    <form id="login-form">
-      <label for="member-id">部員ID</label>
-      <input id="member-id" autocomplete="username" required placeholder="例：BR001">
-      <button class="button full" type="submit">ログイン</button>
-    </form>
-    <p id="error-message" class="error" role="alert"></p>
-    <p class="small muted">※ 現在はテスト用の部員IDログインです。</p>
-  </main>
-  <script type="module" src="js/auth.js"></script>
+
+    <main class="login-card">
+
+        <div class="login-logo">
+            <span>♫</span>
+        </div>
+
+        <p class="login-eyebrow">ATTENDANCE SYSTEM</p>
+
+        <h1>吹奏楽部</h1>
+        <p class="login-subtitle">出欠確認システム</p>
+
+        <div class="login-divider"></div>
+
+        <h2>ログイン</h2>
+        <p class="login-description">
+            部員IDを入力してください。
+        </p>
+
+        <form id="login-form">
+            <label for="member-id">部員ID</label>
+            <input
+                id="member-id"
+                autocomplete="username"
+                required
+                placeholder="例：BR001"
+            >
+
+            <button class="button full" type="submit">
+                ログイン
+                <span>→</span>
+            </button>
+        </form>
+
+        <p id="error-message" class="error" role="alert"></p>
+
+        <p class="login-footer">
+            吹奏楽部 出欠確認システム
+        </p>
+
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
 </body>
 </html>
