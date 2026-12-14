@@ -54,7 +54,11 @@ if (member) {
         member_id: member.id, date, status, reason, updated_at: serverTimestamp()
       });
       message.textContent = "出欠を登録・更新しました。";
-      await loadMine();
+      // 少し待ってからカレンダーへ移動
+      setTimeout(() => {
+        window.location.href = "index.html";
+        alert("出欠を登録しました！")
+      }, 800);
     } catch (e) {
       console.error(e);
       message.textContent = "登録できませんでした。Firestoreルールを確認してください。";

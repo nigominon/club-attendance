@@ -71,7 +71,7 @@ if (member) {
 
     } catch (e) {
         console.error(e);
-    
+
         document.getElementById("calendar").innerHTML =
             '<p>カレンダーを読み込めません。</p>';
     }
@@ -122,7 +122,6 @@ if (member) {
         renderCalendar(month, filteredMonth);
     }
 
-
     // カレンダー表示
     function renderCalendar(month, items) {
         const [year, mon] = month.split("-").map(Number);
@@ -142,6 +141,9 @@ if (member) {
                 (byDay[day] ||= []).push(r);
             }
         });
+
+        // 今日の日付
+        const today = new Date().toLocaleDateString("sv-SE");
 
         const names = ["日", "月", "火", "水", "木", "金", "土"];
 
@@ -165,16 +167,19 @@ if (member) {
                 r => r.status === "参加"
             );
 
+            const isToday = date === today;
+            const isSelected = selectedDate === date;
+
             html += `
                 <div
-                    class="calendar-cell selectable ${
-                        selectedDate === date ? "selected" : ""
-                    }"
+                    class="calendar-cell selectable
+                        ${isToday ? "today" : ""}
+                        ${isSelected ? "selected" : ""}"
                     data-date="${date}"
                     role="button"
                     tabindex="0"
                     aria-label="${date}、参加${participants.length}人"
-                    aria-pressed="${selectedDate === date}"
+                    aria-pressed="${isSelected}"
                 >
                     <b>${day}</b>
 

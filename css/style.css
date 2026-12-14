@@ -706,3 +706,16 @@ th {
         padding: 34px 24px 26px;
     }
 }
+
+/* 今日の日付の数字を丸で囲む */
+.calendar-cell.today b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #d5d5d5;
+    color: #000000;
+    font-weight: 800;
+}
