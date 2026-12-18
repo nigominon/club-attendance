@@ -1,36 +1,52 @@
 
 <header class="topbar">
 
-    <div class="brand-area">
-    <a class="brand" href="index.html">
-        吹奏楽部 出欠確認
-    </a>
+    <!-- 1段目 -->
+    <div class="header-main">
 
-    <button
-        id="logout-button"
-        class="text-button"
-        type="button"
-    >
-        ログアウト
-    </button>
-    </div>
+        <div class="brand-area">
+            <a class="brand" href="index.html">
+                吹部出欠
+            </a>
 
-    <div class="header-right">
+            <button
+                id="logout-button"
+                class="text-button"
+                type="button"
+            >
+                ログアウト
+            </button>
+        </div>
 
         <div id="room-key-area">
             <span id="room-key-status">読み込み中...</span>
 
-            <button id="room-key-toggle" type="button" hidden>
+            <button
+                id="room-key-toggle"
+                type="button"
+                hidden
+            >
                 状態変更
             </button>
         </div>
 
-        <nav>
-        <a href="index.html" data-page="index.html">出欠カレンダー</a>
-        <a href="attendance.html" data-page="attendance.html">出欠登録</a>
-        <a href="admin.html" id="admin-link" data-page="admin.html">管理画面</a>
-        </nav>
-
     </div>
+
+    <!-- 2段目 -->
+    <nav class="header-nav">
+
+        <a href="index.html" data-page="index.html">
+            出欠カレンダー
+        </a>
+
+        <a href="attendance.html" data-page="attendance.html">
+            出欠登録
+        </a>
+
+        <a href="admin.html" id="admin-link" data-page="admin.html">
+            管理画面
+        </a>
+
+    </nav>
 
 </header>
