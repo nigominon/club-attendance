@@ -18,16 +18,28 @@
             </button>
         </div>
 
+        <!-- 部室の開閉状況 -->
         <div id="room-key-area">
-            <span id="room-key-status">読み込み中...</span>
+
+            <span id="room-key-status">
+                読み込み中...
+            </span>
 
             <button
                 id="room-key-toggle"
+                class="power-switch"
                 type="button"
+                aria-label="部室の開閉を切り替える"
+                aria-pressed="false"
                 hidden
             >
-                状態変更
+                <span class="power-switch-knob">
+                    <span class="power-switch-label">閉</span>
+                </span>
             </button>
+
+            <!-- 最新の開閉履歴はJavaScriptで追加 -->
+
         </div>
 
     </div>

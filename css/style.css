@@ -778,3 +778,156 @@ th {
         gap: 4px;
     }
 }
+
+
+/* =========================
+   部室開閉スイッチ
+========================= */
+
+#room-key-area {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+/* 部室状態の文字 */
+#room-key-status {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* スイッチ本体 */
+.power-switch {
+    position: relative;
+    width: 54px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 30px;
+    background: #9ca3af;
+    cursor: pointer;
+    transition: background 0.25s ease;
+    flex-shrink: 0;
+}
+
+/* ON（部室が開いている） */
+.power-switch.is-open {
+    background: #16a34a;
+}
+
+/* スイッチの丸 */
+.power-switch-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.25s ease;
+}
+
+/* ONのとき右側に移動 */
+.power-switch.is-open .power-switch-knob {
+    transform: translateX(24px);
+}
+
+/* 無効時 */
+.power-switch:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* キーボード操作時の枠 */
+.power-switch:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/* 部室スイッチの色を強制適用 */
+#room-key-area .power-switch {
+    background-color: #9ca3af !important;
+}
+
+#room-key-area .power-switch.is-open {
+    background-color: #16a34a !important;
+}
+
+/* スイッチの丸 */
+#room-key-area .power-switch-knob {
+    background-color: #ffffff !important;
+}
+
+/* スイッチの丸 */
+#room-key-area .power-switch-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.25s ease;
+    z-index: 1;
+}
+
+/* 丸の中の文字 */
+.power-switch-label {
+    color: #555555;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* ONのとき丸を右に移動 */
+#room-key-area .power-switch.is-open .power-switch-knob {
+    transform: translateX(24px);
+}
+
+/* 部室状況を大きくする */
+#room-key-area {
+    gap: 14px;
+    padding: 9px 14px;
+}
+
+/* 部室：開・閉の文字 */
+#room-key-status {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* スイッチ本体 */
+#room-key-area .power-switch {
+    width: 66px;
+    height: 36px;
+    border-radius: 36px;
+}
+
+/* スイッチの白い丸 */
+#room-key-area .power-switch-knob {
+    width: 30px;
+    height: 30px;
+    top: 3px;
+    left: 3px;
+}
+
+/* ONのときの丸の移動距離 */
+#room-key-area .power-switch.is-open .power-switch-knob {
+    transform: translateX(30px);
+}
+
+/* 丸の中の文字 */
+#room-key-area .power-switch-label {
+    font-size: 13px;
+}

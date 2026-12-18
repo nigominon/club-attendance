@@ -1,5 +1,6 @@
 
 import { db } from "./firebase.js";
+
 import {
     ensureAnonymousAuth,
     requireMember
@@ -17,10 +18,14 @@ import {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// ヘッダーを読み込む
+// =========================
+// ヘッダー読み込み
+// =========================
+
 const headerArea = document.getElementById("header-area");
 
 if (headerArea) {
+
     const response = await fetch("header.html");
 
     if (!response.ok) {
@@ -29,20 +34,33 @@ if (headerArea) {
 
     headerArea.innerHTML = await response.text();
 
+    // =========================
     // 現在のページのタブを強調表示
-    const currentPage = location.pathname.split("/").pop() || "index.html";
+    // =========================
+
+    const currentPage =
+        location.pathname.split("/").pop() || "index.html";
 
     document.querySelectorAll(".topbar nav a[data-page]").forEach(link => {
+
         if (link.dataset.page === currentPage) {
             link.classList.add("active");
             link.setAttribute("aria-current", "page");
         }
+
     });
 
-    // Firebase匿名認証
+    // =========================
+    // Firebase認証
+    // =========================
+
     await ensureAnonymousAuth();
 
     const member = requireMember();
+
+    // =========================
+    // Firestore設定
+    // =========================
 
     const keyRef = doc(db, "settings", "roomKey");
     const logsRef = collection(db, "roomKeyLogs");
@@ -53,38 +71,90 @@ if (headerArea) {
     const toggleButton =
         document.getElementById("room-key-toggle");
 
+    // 丸の中に表示する文字
+    const switchLabel =
+        toggleButton.querySelector(".power-switch-label");
+
     let currentIsOpen = false;
 
-    // カギの状態をリアルタイム監視
+    // =========================
+    // 部室状態の表示更新
+    // =========================
+
+    function updateRoomKeyUI(isOpen) {
+
+        currentIsOpen = isOpen;
+
+        // 状態表示
+        statusElement.textContent =
+            isOpen ? "部室：" : "部室：";
+
+        // スイッチの色と位置
+        toggleButton.classList.toggle("is-open", isOpen);
+
+        // 白い丸の中の文字
+        switchLabel.textContent =
+            isOpen ? "開" : "閉";
+
+        // アクセシビリティ
+        toggleButton.setAttribute(
+            "aria-pressed",
+            String(isOpen)
+        );
+
+        toggleButton.setAttribute(
+            "aria-label",
+            isOpen ? "部室を閉める" : "部室を開ける"
+        );
+
+        // スイッチを表示
+        toggleButton.hidden = false;
+    }
+
+    // =========================
+    // 部室状態のリアルタイム監視
+    // =========================
+
     onSnapshot(keyRef, async snapshot => {
+
         if (!snapshot.exists()) {
+
             try {
+
                 await setDoc(keyRef, {
                     isOpen: false,
                     updatedAt: serverTimestamp()
                 });
+
             } catch (error) {
+
                 console.error(error);
-                statusElement.textContent = "状態を取得できません";
+
+                statusElement.textContent =
+                    "状態を取得できません";
+
             }
+
             return;
         }
 
-        currentIsOpen = snapshot.data().isOpen === true;
+        const data = snapshot.data();
+
+        updateRoomKeyUI(data.isOpen === true);
+
+    }, error => {
+
+        console.error(error);
 
         statusElement.textContent =
-            currentIsOpen ? "🔓 部室あいてます" : "🔒 部室しまってます";
+            "状態を取得できません";
 
-        toggleButton.textContent =
-            currentIsOpen ? "施錠する" : "開錠する";
-
-        toggleButton.hidden = false;
-    }, error => {
-        console.error(error);
-        statusElement.textContent = "状態を取得できません";
     });
 
-    // 最新の開閉履歴をリアルタイム監視
+    // =========================
+    // 最新の開閉履歴を監視
+    // =========================
+
     const latestLogQuery = query(
         logsRef,
         orderBy("createdAt", "desc"),
@@ -92,21 +162,30 @@ if (headerArea) {
     );
 
     onSnapshot(latestLogQuery, snapshot => {
-        let logElement = document.getElementById("room-key-latest-log");
+
+        let logElement =
+            document.getElementById("room-key-latest-log");
 
         if (!logElement) {
+
             logElement = document.createElement("span");
+
             logElement.id = "room-key-latest-log";
-            document.getElementById("room-key-area").appendChild(logElement);
+
+            document
+                .getElementById("room-key-area")
+                .appendChild(logElement);
+
         }
 
         if (snapshot.empty) {
+
             logElement.textContent = "履歴はありません";
+
             return;
         }
 
         const log = snapshot.docs[0].data();
-        const action = log.isOpen ? "開錠" : "施錠";
 
         const date = log.createdAt?.toDate
             ? log.createdAt.toDate()
@@ -117,27 +196,35 @@ if (headerArea) {
             : "日時取得中";
 
         logElement.textContent =
-            `${log.memberName}${dateText}`;
+            `${log.memberName} / ${dateText}`;
+
     }, error => {
+
         console.error(error);
+
     });
 
-    // カギの状態を変更
+    // =========================
+    // スイッチ操作
+    // =========================
+
     toggleButton.addEventListener("click", async () => {
+
         if (!member) return;
 
         toggleButton.disabled = true;
 
         try {
+
             const nextIsOpen = !currentIsOpen;
 
-            // 現在の状態を更新
+            // 部室状態を更新
             await setDoc(keyRef, {
                 isOpen: nextIsOpen,
                 updatedAt: serverTimestamp()
             });
 
-            // 履歴を追加
+            // 開閉履歴を追加
             await addDoc(logsRef, {
                 isOpen: nextIsOpen,
                 memberId: member.id,
@@ -146,12 +233,25 @@ if (headerArea) {
             });
 
         } catch (error) {
+
             console.error(error);
-            alert("カギの状態または履歴を更新できませんでした。");
+
+            alert(
+                "部室の状態または履歴を更新できませんでした。"
+            );
+
         } finally {
+
             toggleButton.disabled = false;
+
         }
+
     });
+
 }
+
+// =========================
+// ヘッダー読み込み完了通知
+// =========================
 
 window.dispatchEvent(new Event("header-loaded"));
