@@ -933,10 +933,11 @@ th {
 }
 
 
-/* =========================
+/* ========================================
    掲示板ページ
-========================= */
+======================================== */
 
+/* ページ全体 */
 .bulletin-container {
     max-width: 900px;
     width: calc(100% - 40px);
@@ -954,20 +955,23 @@ th {
     margin-bottom: 28px;
 }
 
-/* 投稿フォーム */
+/* ========================================
+   新規投稿フォーム
+======================================== */
+
 .bulletin-form {
     background: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 12px;
     padding: 24px;
     margin-bottom: 35px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
 .bulletin-form h2,
 .bulletin-list-section h2 {
     font-size: 19px;
-    margin-top: 0;
-    margin-bottom: 20px;
+    margin: 0 0 20px;
 }
 
 .bulletin-form label {
@@ -1024,19 +1028,26 @@ th {
     cursor: not-allowed;
 }
 
-/* 投稿一覧 */
+/* ========================================
+   投稿一覧
+======================================== */
+
 .bulletin-list-section {
     margin-bottom: 40px;
 }
 
+/* 投稿カード */
 .bulletin-post {
     background: #ffffff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #dce1e8;
+    border-left: 5px solid #475569;
     border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.035);
 }
 
+/* 投稿タイトルと日時 */
 .bulletin-post-header {
     display: flex;
     justify-content: space-between;
@@ -1045,9 +1056,11 @@ th {
 }
 
 .bulletin-post-header h3 {
-    font-size: 17px;
+    font-size: 19px;
+    font-weight: 700;
     margin: 0;
     overflow-wrap: anywhere;
+    color: #20242b;
 }
 
 .bulletin-post-date {
@@ -1056,17 +1069,222 @@ th {
     font-size: 12px;
 }
 
+/* 投稿者 */
 .bulletin-post-author {
     color: #64748b;
     font-size: 13px;
     margin: 12px 0;
 }
 
+/* 投稿本文 */
 .bulletin-post-content {
-    font-size: 14px;
-    line-height: 1.8;
+    font-size: 15px;
+    line-height: 1.9;
     overflow-wrap: anywhere;
     white-space: normal;
+    color: #303640;
+}
+
+/* ========================================
+   リアクション
+======================================== */
+
+.reaction-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+.reaction-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 55px;
+    padding: 7px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: #f8fafc;
+    color: #475569;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.reaction-button:hover {
+    background: #e2e8f0;
+}
+
+.reaction-button.is-selected {
+    background: #e0f2fe;
+    border-color: #38bdf8;
+    color: #075985;
+    font-weight: 700;
+}
+
+.reaction-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.reaction-emoji {
+    font-size: 17px;
+}
+
+.reaction-count {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.reaction-loading,
+.reaction-error {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* ========================================
+   コメントエリア
+======================================== */
+
+.bulletin-comments {
+    margin-top: 24px;
+    margin-left: 20px;
+    padding: 18px;
+    background: #f5f7fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.bulletin-comments h4 {
+    font-size: 15px;
+    color: #475569;
+    margin: 0 0 15px;
+}
+
+/* コメント一覧 */
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 個々のコメント */
+.bulletin-comment {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 13px 15px;
+    margin: 0;
+}
+
+/* コメント投稿者と日時 */
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.comment-header strong {
+    color: #334155;
+    font-size: 13px;
+}
+
+.comment-header span {
+    color: #94a3b8;
+    flex-shrink: 0;
+}
+
+/* コメント本文 */
+.comment-content {
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    color: #303640;
+}
+
+/* コメント内のリアクション */
+.bulletin-comment .reaction-area {
+    margin-top: 10px;
+    margin-bottom: 0;
+    gap: 6px;
+}
+
+.bulletin-comment .reaction-button {
+    min-width: 45px;
+    padding: 5px 9px;
+}
+
+.bulletin-comment .reaction-emoji {
+    font-size: 15px;
+}
+
+.bulletin-comment .reaction-count {
+    font-size: 12px;
+}
+
+/* ========================================
+   コメント入力フォーム
+======================================== */
+
+.comment-form {
+    margin-top: 15px;
+}
+
+.comment-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 65px;
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.comment-input:focus {
+    outline: none;
+    border-color: #64748b;
+    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.1);
+}
+
+.comment-submit {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 7px;
+    background: #475569;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.comment-submit:hover {
+    background: #334155;
+}
+
+.comment-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   空欄・エラー表示
+======================================== */
+
+.comment-empty {
+    color: #94a3b8;
+    font-size: 13px;
+    padding: 8px 0;
 }
 
 .bulletin-empty,
@@ -1079,7 +1297,10 @@ th {
     border-radius: 12px;
 }
 
-/* スマホ対応 */
+/* ========================================
+   スマートフォン対応
+======================================== */
+
 @media (max-width: 600px) {
 
     .bulletin-container {
@@ -1104,4 +1325,238 @@ th {
         gap: 8px;
     }
 
+    .bulletin-post-header h3 {
+        font-size: 17px;
+    }
+
+    .bulletin-post-content {
+        font-size: 14px;
+    }
+
+    .bulletin-comments {
+        margin-left: 0;
+        padding: 12px;
+    }
+
+    .bulletin-comment {
+        padding: 11px;
+    }
+
+    .comment-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+}
+
+
+/* リアクション選択ボタン */
+
+/* リアクション追加ボタン */
+.reaction-add-button {
+    min-width: 42px;
+    height: 32px;
+    padding: 0 7px;
+    border: 1px solid #ddd;
+    border-radius: 18px;
+    background: #fff;
+    color: #777;
+    font-size: 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.reaction-add-button::before {
+    content: "リアクション追加";
+    font-size: 17px;
+}
+
+.reaction-add-button:hover {
+    background: #f0f0f0;
+    transform: scale(1.08);
+}
+
+.reaction-add-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+.reaction-add-button:hover {
+    background: #f0f0f0;
+    transform: scale(1.08);
+}
+
+.reaction-add-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* リアクション選択メニュー */
+.reaction-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    margin-left: 5px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.reaction-option {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 19px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.reaction-option:hover {
+    background: #f0f0f0;
+    transform: scale(1.15);
+}
+
+.reaction-option.is-selected {
+    background: #e5f0ff;
+    outline: 2px solid #8bbaff;
+}
+
+.reaction-option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* 投稿・コメントの編集削除ボタン */
+.bulletin-owner-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.bulletin-owner-actions button {
+    padding: 5px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.bulletin-edit-button {
+    color: #555;
+    background: #fff;
+    border: 1px solid #ccc;
+}
+
+.bulletin-edit-button:hover {
+    background: #f0f0f0;
+}
+
+.bulletin-delete-button {
+    color: #d9534f;
+    background: #fff;
+    border: 1px solid #e5aaaa;
+}
+
+.bulletin-delete-button:hover {
+    background: #fff0f0;
+}
+
+
+/* 編集フォーム */
+.bulletin-edit-form {
+    background: #f8f9fb;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.bulletin-edit-form .edit-field {
+    margin-bottom: 14px;
+}
+
+.bulletin-edit-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+.bulletin-edit-form input,
+.bulletin-edit-form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+}
+
+.bulletin-edit-form input:focus,
+.bulletin-edit-form textarea:focus {
+    outline: none;
+    border-color: #6b9bd2;
+    box-shadow: 0 0 0 2px rgba(107, 155, 210, 0.15);
+}
+
+.bulletin-edit-form textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+}
+
+.bulletin-edit-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.bulletin-edit-form-actions button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.bulletin-cancel-button {
+    color: #555;
+    background: #fff;
+    border: 1px solid #ccc;
+}
+
+.bulletin-cancel-button:hover {
+    background: #eee;
+}
+
+.bulletin-save-button {
+    color: #fff;
+    background: #3978b8;
+    border: 1px solid #3978b8;
+}
+
+.bulletin-save-button:hover {
+    background: #2d659d;
+}
+
+.bulletin-edit-form-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
