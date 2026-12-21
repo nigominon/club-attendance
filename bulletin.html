@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>掲示板 | 吹部出欠</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- 共通ヘッダー -->
+    <div id="header-area"></div>
+    <script type="module" src="js/header.js"></script>
+
+    <main class="bulletin-container">
+
+        <h1>部内掲示板</h1>
+
+        <p class="bulletin-description">
+            部員同士で連絡事項や情報を共有できます。
+        </p>
+
+        <!-- 投稿フォーム -->
+        <section class="bulletin-form">
+
+            <h2>新しい投稿</h2>
+
+            <label for="post-title">タイトル</label>
+            <input
+                type="text"
+                id="post-title"
+                placeholder="投稿タイトルを入力"
+                maxlength="100"
+            >
+
+            <label for="post-content">本文</label>
+            <textarea
+                id="post-content"
+                placeholder="投稿内容を入力してください"
+                rows="5"
+                maxlength="3000"
+            ></textarea>
+
+            <button id="post-submit" type="button">
+                投稿する
+            </button>
+
+        </section>
+
+        <!-- 投稿一覧 -->
+        <section class="bulletin-list-section">
+
+            <h2>投稿一覧</h2>
+
+            <div id="post-list">
+                <p>投稿を読み込んでいます...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/bulletin.js"></script>
+
+</body>
+</html>
