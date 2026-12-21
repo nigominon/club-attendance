@@ -1560,3 +1560,38 @@ th {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+
+/* 投稿フォームのキャンセルボタン */
+#cancel-post-form {
+    background: #fff;
+    color: #555;
+    border: 1px solid #ccc;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#cancel-post-form:hover {
+    background: #eee;
+}
+
+/* 投稿フォームの投稿ボタン */
+#post-submit {
+    background: #3978b8;
+    color: #fff;
+    border: 1px solid #3978b8;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#post-submit:hover {
+    background: #2d659d;
+}
+
+/* 投稿中 */
+#post-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

@@ -36,6 +36,23 @@ const contentInput = document.getElementById("post-content");
 const submitButton = document.getElementById("post-submit");
 const postList = document.getElementById("post-list");
 
+// 投稿フォームの開閉
+const bulletinForm = document.getElementById("bulletin-form");
+const openPostFormButton = document.getElementById("open-post-form");
+const cancelPostFormButton = document.getElementById("cancel-post-form");
+
+// フォームを開く
+openPostFormButton.addEventListener("click", () => {
+    bulletinForm.hidden = false;
+    openPostFormButton.hidden = true;
+});
+
+// フォームを閉じる
+cancelPostFormButton.addEventListener("click", () => {
+    bulletinForm.hidden = true;
+    openPostFormButton.hidden = false;
+});
+
 // 投稿コレクション
 const postsRef = collection(db, "posts");
 
@@ -387,8 +404,13 @@ submitButton.addEventListener("click", async () => {
             createdAt: serverTimestamp()
         });
 
+        // 入力内容をクリア
         titleInput.value = "";
         contentInput.value = "";
+
+        // 投稿フォームを閉じる
+        bulletinForm.hidden = true;
+        openPostFormButton.hidden = false;
 
         alert("投稿しました！");
     } catch (error) {
@@ -703,7 +725,6 @@ function createCommentArea(postId) {
 
                 commentElement.appendChild(ownerActions);
 
-                commentElement.appendChild(ownerActions);
             }
 
             // コメントのリアクション欄

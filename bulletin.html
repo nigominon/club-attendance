@@ -23,8 +23,16 @@
             部員同士で連絡事項や情報を共有できます。
         </p>
 
+       
+        <!-- 投稿フォームを開くボタン -->
+        <div class="bulletin-create-area">
+            <button id="open-post-form" type="button">
+                ＋ 投稿する
+            </button>
+        </div>
+
         <!-- 投稿フォーム -->
-        <section class="bulletin-form">
+        <section class="bulletin-form" id="bulletin-form" hidden>
 
             <h2>新しい投稿</h2>
 
@@ -44,11 +52,18 @@
                 maxlength="3000"
             ></textarea>
 
-            <button id="post-submit" type="button">
-                投稿する
-            </button>
+            <div class="bulletin-form-actions">
+                <button id="cancel-post-form" type="button">
+                    キャンセル
+                </button>
+
+                <button id="post-submit" type="button">
+                    投稿する
+                </button>
+            </div>
 
         </section>
+
 
         <!-- 投稿一覧 -->
         <section class="bulletin-list-section">
